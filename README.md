@@ -34,7 +34,7 @@ uvicorn groundeddd.server:app --factory=false --app-dir src --port 8000  # web U
 
 ## 🌐 Live demo
 
-**Live demo: https://partition-programming-berlin-christopher.trycloudflare.com** (Cloudflare quick tunnel — temporary; paste a ticker like `BONK` or a Solana mint address; first analysis takes 40–90s on the free Coingecko tier).
+**Live demo: https://commander-wichita-hormone-developmental.trycloudflare.com** (Cloudflare quick tunnel — temporary; paste a ticker like `BONK` or a Solana mint address; first analysis takes 40–90s on the free Coingecko tier).
 
 ▶ **Demo video:** [`demo/demo.mp4`](demo/demo.mp4) — full walkthrough: home → BONK analysis → scrolling the memo with citation hover/click → evidence JSON.
 
