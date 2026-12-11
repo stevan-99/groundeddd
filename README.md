@@ -32,6 +32,12 @@ uvicorn groundeddd.server:app --factory=false --app-dir src --port 8000  # web U
 #   (or: PYTHONPATH=src uvicorn groundeddd.server:app --port 8000)
 ```
 
+## 🌐 Live demo
+
+**Live demo: https://partition-programming-berlin-christopher.trycloudflare.com** (Cloudflare quick tunnel — temporary; paste a ticker like `BONK` or a Solana mint address; first analysis takes 40–90s on the free Coingecko tier).
+
+▶ **Demo video:** [`demo/demo.mp4`](demo/demo.mp4) — full walkthrough: home → BONK analysis → scrolling the memo with citation hover/click → evidence JSON.
+
 Web UI: open http://localhost:8000 — paste an address/ticker → memo renders with **hover/click any citation id to see the raw recorded API response** (endpoint, timestamp, hash, excerpt). Pre-generated samples: `/sample/jupiter-exchange-solana`, `/sample/bonk`, `/sample/dogwifcoin`.
 
 ## How Coingecko API is used
