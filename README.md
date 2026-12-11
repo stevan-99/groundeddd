@@ -80,9 +80,9 @@ tests/          # validator unit tests
 
 | | |
 |---|---|
-| ![Web UI](screenshots/ui-home.png) | ![Memo with citations](screenshots/memo.png) |
+| ![Web UI](screenshots/ui-home.png) | ![Memo with citations](screenshots/memo-bonk.png) |
 
-*(placeholder — add 2–4 screenshots before submission)*
+*(BONK memo — every figure cited)*
 
 ## Sample memo excerpt
 
