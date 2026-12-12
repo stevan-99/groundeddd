@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-12-12T09:27:55Z",
+  "api_calls": 2,
+  "records": [
+    {
+      "evidence_id": "9b273d8240",
+      "tool": "coingecko.onchain_token_info",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "params": {},
+      "timestamp": "2026-12-12T09:27:55Z",
+      "status": "ok",
+      "http_status": 200,
+      "response_excerpt": "{\"data\":{\"id\":\"solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"type\":\"token\",\"attributes\":{\"address\":\"DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263\",\"name\":\"Bonk\",\"symbol\":\"Bonk\",\"decimals\":5,\"image_url\":\"https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587\",\"coingecko_coin_id\":\"bonk\",\"total_supply\":\"8799425371963976659.0\",\"normalized_total_supply\":\"87994253719639.8\",\"price_usd\":\"0.000001893418278\",\"fdv_usd\":\"166609928.364539\",\"total_reserve_in_usd\":\"1300663.75502962164560247888846757468185675620864833264064222158768546667951603591566088398640539766736102256677688529329245849396059648534626828\",\"volume_usd\":{\"h24\":\"236415.501800267\"},\"market_cap_usd\":\"166609928.364539\"},\"relationships\":{\"top_pools\":{\"data\":[{\"id\":\"solana_5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9\",\"type\":\"pool\"},{\"id\":\"solana_31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777\",\"type\":\"pool\"},{\"id\":\"solana_5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J\",\"type\":\"pool\"}]}}}}",
+      "response_hash": "acb3298d0aacf826",
+      "response": {
+        "data": {
+          "id": "solana_DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "type": "token",
+          "attributes": {
+            "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+            "name": "Bonk",
+            "symbol": "Bonk",
+            "decimals": 5,
+            "image_url": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+            "coingecko_coin_id": "bonk",
+            "total_supply": "8799425371963976659.0",
+            "normalized_total_supply": "87994253719639.8",
+            "price_usd": "0.000001893418278",
+            "fdv_usd": "166609928.364539",
+            "total_reserve_in_usd": "1300663.75502962164560247888846757468185675620864833264064222158768546667951603591566088398640539766736102256677688529329245849396059648534626828",
+            "volume_usd": {
+              "h24": "236415.501800267"
+            },
+            "market_cap_usd": "166609928.364539"
+          },
+          "relationships": {
+            "top_pools": {
+              "data": [
+                {
+                  "id": "solana_5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+                  "type": "pool"
+                },
+                {
+                  "id": "solana_31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+                  "type": "pool"
+                },
+                {
+                  "id": "solana_5Dp922oSaj9rdLHTxZzq1B7QV7KmwY7U7K1JNCRhc45J",
+                  "type": "pool"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "evidence_id": "4cd46fbb48",
+      "tool": "coingecko.search",
+      "endpoint": "https://pro-api.coingecko.com/api/v3/search",
+      "params": {
+        "query": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+      },
+      "timestamp": "2026-12-12T09:27:55Z",
+      "status": "ok",
+      "http_status": 200,
+      "response_excerpt": "{\"coins\":[],\"rwas\":[],\"exchanges\":[],\"icos\":[],\"categories\":[],\"nfts\":[]}",
+      "response_hash": "3158479c5d136a67",
+      "response": {
+        "coins": [],
+        "rwas": [],
+        "exchanges": [],
+        "icos": [],
+        "categories": [],
+        "nfts": []
+      },
+      "error": null
+    }
+  ]
+}

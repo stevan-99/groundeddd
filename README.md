@@ -42,7 +42,7 @@ Web UI: open http://localhost:8000 — paste an address/ticker → memo renders 
 
 ## How Coingecko API is used
 
-Coingecko is the core data source. Endpoints used (REST, `api.coingecko.com/api/v3`):
+Coingecko is the core data source. Endpoints used (REST; `pro-api.coingecko.com/api/v3` when an API key is set, `api.coingecko.com/api/v3` keyless):
 
 | Section | Endpoint(s) |
 |---|---|
@@ -54,7 +54,7 @@ Coingecko is the core data source. Endpoints used (REST, `api.coingecko.com/api/
 | On-chain pools/liquidity | `/onchain/networks/solana/tokens/{address}/pools` (Analyst key; keyless runs fall back to the public GeckoTerminal API, recorded as fallback evidence) |
 
 - Rate-limit handling: exponential backoff + retries; every 429/401 is recorded in the evidence log and surfaced in the memo's warnings — **failures are never papered over**.
-- Key management: `COINGECKO_API_KEY` env var (Demo header `x-cg-demo-api-key`). **Analyst key (pending):** unlocks on-chain top-holders + megafilter endpoints; `holders` section wires them via the same evidence pattern when the key arrives.
+- Key management: `CG_API_KEY` (or `COINGECKO_API_KEY`) env var. **Analyst key (active):** paid keys are sent as `x-cg-pro-api-key` against `pro-api.coingecko.com` — this unlocks the `/onchain/*` endpoints; set `GROUNDEDD_KEY_IS_DEMO=1` to force the Demo header on the public root. Keyless runs fall back to the public GeckoTerminal API for pool data (recorded as fallback evidence).
 - **Attribution:** all market data © [Coingecko](https://www.coingecko.com/en/api) — attribution shown on every memo and in the web UI footer.
 
 ## How Solana is used
@@ -93,6 +93,13 @@ tests/          # validator unit tests
 ## Sample memo excerpt
 
 ```
+## 2. On-chain Liquidity (Coingecko onchain / GeckoTerminal, network `solana`)
+- Top pool: **JUP / SOL** (source: coingecko onchain)
+- FDV (top pool): $1,346,179,050 [b40dd15c3f]
+- Liquidity / reserve (top pool): $1,353,645 [b40dd15c3f]
+- 24h pool volume: $925,000 [b40dd15c3f]
+- Volume/liquidity ratio: 0.68 [b40dd15c3f]
+
 - Market cap: $633,083,016 [bc674798e0]
 - Mint authority: ✅ REVOKED (read from on-chain mint account)
 - DISCREPANCY: on-chain supply 6.86B vs Coingecko circulating 3.32B (2.07x) — figures cite both sources.

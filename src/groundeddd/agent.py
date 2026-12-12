@@ -86,7 +86,7 @@ def run_analysis(token: str, log: EvidenceLog | None = None, supply_days: int = 
         try:
             ti = cg.onchain_token_info(address)
             tok = ti["data"]["attributes"]
-            coin_id = (tok.get("coin_gecko_id") or "").strip() or None
+            coin_id = ((tok.get("coingecko_coin_id") or tok.get("coin_gecko_id") or "")).strip() or None
             symbol, name = tok.get("symbol"), tok.get("name")
             notes["resolved_via"] = "onchain token info by address"
             figs.append(Fig(tok["price_usd"], log.records[-1].evidence_id,

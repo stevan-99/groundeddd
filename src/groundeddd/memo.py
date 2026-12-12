@@ -41,8 +41,9 @@ def render_markdown(res: dict) -> str:
         L.append(f"  - Max drawdown: {f('max drawdown')}")
         L.append(f"  - Period low / high: {f('d low')} / {f('d high')}")
     L.append("")
-    L.append("## 2. Liquidity & On-chain Pools (Coingecko onchain, network `solana`)")
+    L.append("## 2. On-chain Liquidity (Coingecko onchain / GeckoTerminal, network `solana`)")
     if res.get("pools"):
+        L.append(f"- Top pool: **{(res['pools'][0][0] or '—')}** (source: {res['notes'].get('pools_source', 'coingecko onchain')})")
         L.append(f"- FDV (top pool): {f('FDV')}")
         L.append(f"- Liquidity / reserve (top pool): {f('liquidity (reserve)')}")
         L.append(f"- 24h pool volume: {f('24h volume of top pool')}")
@@ -53,7 +54,8 @@ def render_markdown(res: dict) -> str:
         for name, r, v in res["pools"]:
             L.append(f"| {name} | {fmtnum(r)} | {fmtnum(v)} |")
     else:
-        L.append("- No pool data available from free-tier onchain endpoints.")
+        L.append("- No pool data available from the onchain endpoint for this token (failure or empty "
+                 "response recorded in the evidence log — nothing fabricated).")
     L.append("")
     L.append("## 3. Solana On-chain Cross-Verification (direct RPC)")
     ch = res.get("chain") or {}
@@ -80,8 +82,8 @@ def render_markdown(res: dict) -> str:
         L.append("- Skipped: no Solana address resolved.")
     L.append("")
     L.append("## 4. Holder Concentration (Coingecko)")
-    L.append(f"- _Analyst-tier top-holders endpoint pending API key (form filed, key arrives before "
-             f"12 Dec); this section currently uses on-chain `getTokenLargestAccounts` from section 3 as "
+    L.append(f"- _Analyst-tier Coingecko onchain data is now active (section 2); "
+             f"holder concentration still uses on-chain `getTokenLargestAccounts` from section 3 as "
              f"the grounded substitute._")
     L.append("")
     L.append("## 5. Comparables")
